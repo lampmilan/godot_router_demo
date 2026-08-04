@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://ckt2fp2c4rbu3"]
+
+[ext_resource type="PackedScene" uid="uid://cxs1djxdsf6o" path="res://pages/progress_bar.tscn" id="1_ds02b"]
+[ext_resource type="Script" uid="uid://cp4whlyccksb" path="res://router/route.gd" id="1_onmbj"]
+
+[resource]
+script = ExtResource("1_onmbj")
+id = &"progress_bar"
+scene = ExtResource("1_ds02b")
+metadata/_custom_type_script = "uid://cp4whlyccksb"

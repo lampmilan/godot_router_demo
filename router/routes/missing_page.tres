@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://f8wy76yxnldq"]
+
+[ext_resource type="PackedScene" uid="uid://bc505m5ho1xdc" path="res://pages/missing_page.tscn" id="1_j7swm"]
+[ext_resource type="Script" uid="uid://cp4whlyccksb" path="res://router/route.gd" id="1_x2k8u"]
+
+[resource]
+script = ExtResource("1_x2k8u")
+id = &"missing_page"
+scene = ExtResource("1_j7swm")
+cache_policy = 1
+metadata/_custom_type_script = "uid://cp4whlyccksb"

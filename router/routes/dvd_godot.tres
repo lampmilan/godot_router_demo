@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://clr23iklm4od5"]
+
+[ext_resource type="PackedScene" uid="uid://cx0h633gacbxp" path="res://pages/dvd_godot.tscn" id="1_fuwdl"]
+[ext_resource type="Script" uid="uid://cp4whlyccksb" path="res://router/route.gd" id="1_iq2dk"]
+
+[resource]
+script = ExtResource("1_iq2dk")
+id = &"dvd_godot"
+scene = ExtResource("1_fuwdl")
+cache_policy = 1
+metadata/_custom_type_script = "uid://cp4whlyccksb"

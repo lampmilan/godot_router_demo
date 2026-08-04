@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://c4hoop3camty0" path="res://utils/visit_page.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://bng5kqff5du4t" path="res://engine/scene_factory.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://d3x2oshgvqxio" path="res://utils/text_edit.gd" id="1_lquwl"]
+[ext_resource type="Script" uid="uid://ctosldol6vt5p" path="res://engine/page_manager.gd" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://dvpbklb5s21kd" path="res://router/router.gd" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://dter61peoeg1" path="res://engine/payload_resolver.gd" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://rpxwprwlnjwt" path="res://engine/page_stacks.gd" id="7_272bh"]
+
+[node name="Control" type="Control" unique_id=1222581467]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1032765039]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="Panel" parent="VBoxContainer" unique_id=2028744864]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopBar" unique_id=3547956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 7.0
+offset_right = -10.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=462776860]
+layout_mode = 2
+text = "<"
+
+[node name="TextEdit" type="LineEdit" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=314040230]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+script = ExtResource("1_lquwl")
+
+[node name="VisitButton" type="Button" parent="VBoxContainer/TopBar/HBoxContainer" unique_id=1436801602]
+layout_mode = 2
+text = "Visit"
+script = ExtResource("1_1bvp3")
+
+[node name="Main" type="Panel" parent="VBoxContainer" unique_id=530146613]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Content" type="Control" parent="VBoxContainer/Main" unique_id=1323212874]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = -9.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cached" type="Control" parent="VBoxContainer/Main" unique_id=99966753]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 11.0
+offset_right = -9.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SceneFactory" type="Node" parent="." unique_id=1076793885 node_paths=PackedStringArray("cache_manager")]
+script = ExtResource("1_h2yge")
+cache_manager = NodePath("../CacheManager")
+metadata/_custom_type_script = "uid://bng5kqff5du4t"
+
+[node name="CacheManager" type="Node" parent="." unique_id=1060717718 node_paths=PackedStringArray("content_host", "cached_host")]
+script = ExtResource("2_1bvp3")
+content_host = NodePath("../VBoxContainer/Main/Content")
+cached_host = NodePath("../VBoxContainer/Main/Cached")
+metadata/_custom_type_script = "uid://ctosldol6vt5p"
+
+[node name="Router" type="Node" parent="." unique_id=876505522 node_paths=PackedStringArray("scene_factory")]
+script = ExtResource("3_lquwl")
+scene_factory = NodePath("../SceneFactory")
+metadata/_custom_type_script = "uid://dvpbklb5s21kd"
+
+[node name="PayloadResolver" type="Node" parent="." unique_id=1219571862 node_paths=PackedStringArray("router", "cache_manager")]
+script = ExtResource("6_7mycd")
+router = NodePath("../Router")
+cache_manager = NodePath("../CacheManager")
+metadata/_custom_type_script = "uid://dter61peoeg1"
+
+[node name="PageStack" type="Node" parent="." unique_id=338578329 node_paths=PackedStringArray("undo_button")]
+script = ExtResource("7_272bh")
+undo_button = NodePath("../VBoxContainer/TopBar/HBoxContainer/Button")
+metadata/_custom_type_script = "uid://rpxwprwlnjwt"
+
+[connection signal="pressed_with_payload" from="VBoxContainer/TopBar/HBoxContainer/VisitButton" to="Router" method="navigate"]
+[connection signal="navigated" from="Router" to="VBoxContainer/TopBar/HBoxContainer/TextEdit" method="_on_router_navigated"]
+[connection signal="navigated" from="Router" to="PageStack" method="visit_page"]
+[connection signal="page_changed" from="PageStack" to="Router" method="navigate"]

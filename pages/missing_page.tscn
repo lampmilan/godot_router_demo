@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bc505m5ho1xdc"]
+
+[ext_resource type="Script" uid="uid://tx3wmmdd432e" path="res://page.gd" id="1_ejgly"]
+
+[node name="MissingPage" type="Control" unique_id=1444783223]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ejgly")
+metadata/_custom_type_script = "uid://tx3wmmdd432e"
+
+[node name="Label" type="Label" parent="." unique_id=1320915985]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.5
+offset_top = -11.5
+offset_right = 115.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Route does not exist.
+Falling back to missing page."

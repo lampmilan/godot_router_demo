@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d0mnc4ai5tpim"]
+
+[ext_resource type="Script" uid="uid://tx3wmmdd432e" path="res://page.gd" id="1_ear6g"]
+
+[node name="MainPage" type="Control" unique_id=1429345995]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ear6g")
+metadata/_custom_type_script = "uid://tx3wmmdd432e"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1975928190]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.0
+offset_top = 91.0
+offset_right = 101.0
+offset_bottom = 114.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 14
+text = "- A cloud weighs around a million tonnes.
+- Identical twins don’t have the same fingerprints.
+- Earth’s rotation is changing speed
+- Leftover pasta has extra health benefits."
+
+[node name="Label2" type="Label" parent="." unique_id=1359716992]
+layout_mode = 0
+offset_left = 484.0
+offset_top = 55.0
+offset_right = 634.0
+offset_bottom = 78.0
+text = "This is a static page"

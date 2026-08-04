@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cxs1djxdsf6o"]
+
+[ext_resource type="Script" uid="uid://tx3wmmdd432e" path="res://page.gd" id="1_6fd1j"]
+[ext_resource type="Script" uid="uid://gxihb2knsl06" path="res://_others/progress_bar.gd" id="2_achlg"]
+
+[node name="ProgressBar" type="Control" unique_id=1606365796]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6fd1j")
+metadata/_custom_type_script = "uid://tx3wmmdd432e"
+
+[node name="Label" type="Label" parent="." unique_id=1333405507]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.0
+offset_top = -64.0
+offset_right = 238.0
+offset_bottom = -41.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "This page will remain cached for as long as the progress bar is running"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1107980513]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -13.5
+offset_right = 350.0
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_achlg")
+
+[node name="Button" type="Button" parent="." unique_id=551313738]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.0
+offset_top = 32.0
+offset_right = 55.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start"
+
+[node name="Button2" type="Button" parent="." unique_id=948170510]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 66.0
+offset_top = 32.0
+offset_right = 176.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Stop"
+
+[connection signal="finished" from="ProgressBar" to="." method="finish_processing"]
+[connection signal="started" from="ProgressBar" to="." method="start_processing"]
+[connection signal="pressed" from="Button" to="ProgressBar" method="start"]
+[connection signal="pressed" from="Button2" to="ProgressBar" method="stop"]

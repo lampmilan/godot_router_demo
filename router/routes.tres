@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResourceGroup" format=3 uid="uid://jcxha8kqdojj"]
+
+[ext_resource type="Script" uid="uid://djl1efeeidv83" path="res://addons/godot_resource_groups/resource_group.gd" id="1_2h5qp"]
+
+[resource]
+script = ExtResource("1_2h5qp")
+base_folder = "res://router/routes"
+includes = Array[String](["*.tres"])
+paths = Array[String](["res://router/routes/cached_page.tres", "res://router/routes/cool_fact.tres", "res://router/routes/dvd_godot.tres", "res://router/routes/main.tres", "res://router/routes/missing_page.tres", "res://router/routes/progress_bar.tres", "res://router/routes/default.tres", "res://router/routes/wrong_route.tres"])
+metadata/_custom_type_script = "uid://djl1efeeidv83"

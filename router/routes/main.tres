@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Route" format=3 uid="uid://chb4hms8seqag"]
+
+[ext_resource type="Script" uid="uid://cp4whlyccksb" path="res://router/route.gd" id="1_3e3hv"]
+[ext_resource type="PackedScene" uid="uid://blnxjx7kh666b" path="res://pages/main_page.tscn" id="1_3sm5a"]
+
+[resource]
+script = ExtResource("1_3e3hv")
+id = &"main"
+scene = ExtResource("1_3sm5a")
+cache_policy = 1
+metadata/_custom_type_script = "uid://cp4whlyccksb"

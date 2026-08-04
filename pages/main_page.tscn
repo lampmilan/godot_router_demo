@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://blnxjx7kh666b"]
+
+[ext_resource type="Script" uid="uid://tx3wmmdd432e" path="res://page.gd" id="1_80xsa"]
+[ext_resource type="Script" uid="uid://eajoe7logyuf" path="res://utils/button_with_payload.gd" id="2_j61hm"]
+
+[node name="MainPage" type="Control" unique_id=1429345995]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_80xsa")
+metadata/_custom_type_script = "uid://tx3wmmdd432e"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1975928190]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.0
+offset_top = 91.0
+offset_right = 101.0
+offset_bottom = 114.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 26
+text = "Welcome to my \"website\"!"
+
+[node name="PayloadButton" type="Button" parent="." unique_id=120436344]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = -17.0
+offset_right = 69.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Some Cool Fact"
+script = ExtResource("2_j61hm")
+payload = &"cool_fact"
+metadata/_custom_type_script = "uid://eajoe7logyuf"
+
+[node name="PayloadButton4" type="Button" parent="." unique_id=508153933]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 363.0
+offset_top = 237.0
+offset_right = 501.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Broken link"
+script = ExtResource("2_j61hm")
+payload = &"this_link_in_broken"
+metadata/_custom_type_script = "uid://eajoe7logyuf"
+
+[node name="PayloadButton6" type="Button" parent="." unique_id=1400205005]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 363.0
+offset_top = 172.0
+offset_right = 501.0
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Route without page"
+script = ExtResource("2_j61hm")
+payload = &"wrong_route"
+metadata/_custom_type_script = "uid://eajoe7logyuf"
+
+[node name="PayloadButton2" type="Button" parent="." unique_id=338273399]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = 27.0
+offset_right = 69.0
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Bouncy DVD logo thing"
+script = ExtResource("2_j61hm")
+payload = &"dvd_godot"
+metadata/_custom_type_script = "uid://eajoe7logyuf"
+
+[node name="PayloadButton3" type="Button" parent="." unique_id=6323269]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = 75.0
+offset_right = 69.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "The counter"
+script = ExtResource("2_j61hm")
+payload = &"cached_page"
+metadata/_custom_type_script = "uid://eajoe7logyuf"
+
+[node name="PayloadButton5" type="Button" parent="." unique_id=380881693]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = 125.0
+offset_right = 69.0
+offset_bottom = 159.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "The progress bar"
+script = ExtResource("2_j61hm")
+payload = &"progress_bar"
+metadata/_custom_type_script = "uid://eajoe7logyuf"

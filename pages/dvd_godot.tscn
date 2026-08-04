@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cx0h633gacbxp"]
+
+[ext_resource type="Script" uid="uid://tx3wmmdd432e" path="res://page.gd" id="1_e2ux6"]
+[ext_resource type="Script" uid="uid://dkwvmnv2gy6jx" path="res://_others/dvd_handler.gd" id="2_ml517"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_pq7s0"]
+
+[node name="DvdGodot" type="Control" unique_id=1763212404]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e2ux6")
+metadata/_custom_type_script = "uid://tx3wmmdd432e"
+
+[node name="Control" type="Control" parent="." unique_id=259425469]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ml517")
+speed = 500.0
+
+[node name="DVDLogo" type="TextureRect" parent="Control" unique_id=791431590]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_pq7s0")
